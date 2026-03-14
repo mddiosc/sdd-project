@@ -1,0 +1,20 @@
+project:
+  name: "SDD React 19 Project"
+  stack:
+    frontend: "React 19"
+    styling: "Tailwind CSS v4"
+    state_management: "Zustand (persist)"
+    data_fetching: "Orval + React Query v5"
+    api_client: "Axios"
+    routing: "React Router Dom"
+    language: "TypeScript"
+    build_tool: "Vite"
+
+rules:
+  styles: "Only use Tailwind v4 utilities. Define semantic colors in @theme inside src/index.css. Use dark: variants."
+  data_fetching: "Never write hooks manually. Define in OpenAPI (src/api/openapi.yaml) and generate with Orval."
+  workflow: "Each feature must be proposed with /opsx:propose before implementation."
+  testing: "Use Playwright for E2E tests with API mocking in tests/mocks/."
+
+context:
+  base_url: "VITE_API_BASE_URL"

@@ -36,7 +36,7 @@ class ErrorBoundary extends Component<Props, State> {
           >
             Refresh Page
           </button>
-          {process.env.NODE_ENV === 'development' && (
+          {import.meta.env.DEV && (
             <pre className="mt-8 p-4 bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-left rounded-lg overflow-auto max-w-full text-sm">
               {this.state.error?.message}
             </pre>

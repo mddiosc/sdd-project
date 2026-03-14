@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Layout from './components/Layout';
 import ErrorBoundary from './components/ErrorBoundary';
 import NotFound from './pages/NotFound';
+import LiveFlightDashboard from './pages/LiveFlightDashboard';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,6 +30,18 @@ function App() {
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-sm">
+                      <h3 className="text-xl font-semibold mb-2 text-primary">Aviation Tracking</h3>
+                      <p className="text-sm text-gray-500 mb-4">
+                        Explore our new Live Flight Radar feature.
+                      </p>
+                      <Link 
+                        to="/radar" 
+                        className="inline-block px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors"
+                      >
+                        Open Radar
+                      </Link>
+                    </div>
+                    <div className="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-sm">
                       <h3 className="text-xl font-semibold mb-2">Stack</h3>
                       <ul className="list-disc list-inside space-y-1 text-sm text-gray-500">
                         <li>React 19 + TypeScript</li>
@@ -41,6 +54,7 @@ function App() {
                   </div>
                 </div>
               } />
+              <Route path="/radar" element={<LiveFlightDashboard />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>

@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react';
+import { useEffect, type ReactNode, type FC } from 'react';
 import { useThemeStore } from '../store/themeStore';
 import Header from './Header';
 
 interface LayoutProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children }) => {
+const Layout: FC<LayoutProps> = ({ children }) => {
   const { isDarkMode } = useThemeStore();
 
   useEffect(() => {

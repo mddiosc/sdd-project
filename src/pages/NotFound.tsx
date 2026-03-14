@@ -1,7 +1,7 @@
-import React from 'react';
+import { type FC } from 'react';
 import { Link } from 'react-router-dom';
 
-const NotFound: React.FC = () => {
+const NotFound: FC = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4 bg-bg-main">
       <h1 className="text-9xl font-extrabold text-primary mb-4 animate-bounce">404</h1>

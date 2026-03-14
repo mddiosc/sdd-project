@@ -1,5 +1,53 @@
-openapi: 3.0.0
+openapi: 3.1.0
 info:
-  title: Project API
+  title: OpenSky Network API
+  description: Real-time flight tracking data from the OpenSky Network.
   version: 1.0.0
-paths: {}
+servers:
+  - url: https://opensky-network.org/api
+paths:
+  /states/all:
+    get:
+      summary: Get all aircraft states
+      description: Returns a list of all current aircraft states (position, velocity, etc.).
+      parameters:
+        - name: time
+          in: query
+          description: Unix timestamp to get states for (optional).
+          required: false
+          schema:
+            type: integer
+        - name: icao24
+          in: query
+          description: Retrieve states for a specific ICAO24 (optional).
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A successful response with aircraft states.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenSkyResponse'
+
+components:
+  schemas:
+    OpenSkyResponse:
+      type: object
+      properties:
+        time:
+          type: integer
+          description: The time of the states.
+        states:
+          type: array
+          items:
+            type: array
+            items: {} # Each state is an array of mixed values
+            description: |
+              An array representing an aircraft state:
+              0: icao24 (string), 1: callsign (string), 2: origin_country (string), 
+              3: time_position (integer), 4: last_contact (integer), 5: longitude (number),
+              6: latitude (number), 7: baro_altitude (number), 8: on_ground (boolean),
+              9: velocity (number), 10: true_track (number), 11: vertical_rate (number),
+              13: geo_altitude (number), 14: squawk (string), 15: spi (boolean), 16: position_source (integer)

@@ -22,6 +22,14 @@ const Header: FC = () => {
             >
               Live Radar
             </Link>
+            <Link 
+              to="/map" 
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                location.pathname === '/map' ? 'text-primary' : 'text-gray-500 dark:text-gray-400'
+              }`}
+            >
+              Interactive Map
+            </Link>
           </nav>
         </div>
         <button

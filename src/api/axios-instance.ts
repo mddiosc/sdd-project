@@ -1,21 +1,19 @@
-import axios, { AxiosRequestConfig, AxiosError } from 'axios';
+import axios, { type AxiosRequestConfig, type AxiosError } from 'axios';
 
 export const AXIOS_INSTANCE = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '',
+  baseURL: 'https://opensky-network.org/api',
 });
 
 export const customInstance = <T>(
   config: AxiosRequestConfig,
-  options?: AxiosRequestConfig,
 ): Promise<T> => {
   const source = axios.CancelToken.source();
   const promise = AXIOS_INSTANCE({
     ...config,
-    ...options,
     cancelToken: source.token,
   }).then(({ data }) => data);
 
-  // @ts-ignore
+  // @ts-expect-error axios cancel token
   promise.cancel = () => {
     source.cancel('Query was cancelled');
   };

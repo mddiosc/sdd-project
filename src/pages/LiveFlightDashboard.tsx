@@ -3,6 +3,12 @@ import { useGetStatesAll } from '../api/generated/default/default';
 import Skeleton from '../components/Skeleton';
 import Input from '../components/Input';
 
+const getVerticalRateColor = (rate: number) => {
+  if (rate > 0) return 'text-green-500';
+  if (rate < 0) return 'text-orange-500';
+  return '';
+};
+
 const LiveFlightDashboard: FC = () => {
   const [search, setSearch] = useState('');
   
@@ -17,17 +23,17 @@ const LiveFlightDashboard: FC = () => {
     if (!data?.states) return [];
     
     // Map array-based state to objects
-    return data.states.map((state: any[]) => ({
-      icao24: state[0],
-      callsign: state[1]?.trim() || 'N/A',
-      origin_country: state[2],
-      longitude: state[5],
-      latitude: state[6],
-      baro_altitude: state[7],
-      on_ground: state[8],
-      velocity: state[9],
-      true_track: state[10],
-      vertical_rate: state[11],
+    return data.states.map((state) => ({
+      icao24: state[0] as string,
+      callsign: (state[1] as string | undefined)?.trim() || 'N/A',
+      origin_country: state[2] as string,
+      longitude: state[5] as number,
+      latitude: state[6] as number,
+      baro_altitude: state[7] as number,
+      on_ground: state[8] as boolean,
+      velocity: state[9] as number,
+      true_track: state[10] as number,
+      vertical_rate: state[11] as number,
     }))
     .filter(f => !f.on_ground) // Only show flights in the air
     .filter(f => f.callsign.toLowerCase().includes(search.toLowerCase()))
@@ -42,6 +48,78 @@ const LiveFlightDashboard: FC = () => {
       </div>
     );
   }
+
+  const renderContent = () => {
+    if (isLoading) {
+      return Array.from({ length: 6 }).map((_, i) => (
+        <div key={`flight-skeleton-${i}`} className="p-6 border border-gray-100 dark:border-gray-800 rounded-3xl bg-white dark:bg-gray-900/50 space-y-4">
+          <Skeleton className="h-6 w-1/2" />
+          <div className="grid grid-cols-2 gap-4">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+          </div>
+        </div>
+      ));
+    }
+
+    if (flights.length === 0) {
+      return (
+        <div className="col-span-full py-20 text-center">
+          <p className="text-gray-500 dark:text-gray-400 text-lg">No flights found matching "{search}"</p>
+        </div>
+      );
+    }
+
+    return flights.map((flight) => (
+      <div 
+        key={flight.icao24} 
+        className="p-6 border border-gray-100 dark:border-gray-800 rounded-3xl bg-white dark:bg-gray-900/50 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group"
+      >
+        <div className="flex justify-between items-start mb-6">
+          <div>
+            <h3 className="text-2xl font-black text-gray-900 dark:text-white group-hover:text-primary transition-colors">
+              {flight.callsign}
+            </h3>
+            <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-1">
+              ICAO24: {flight.icao24}
+            </p>
+          </div>
+          <div className="px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
+            In Flight
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-y-4 gap-x-6">
+          <div>
+            <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Origin</p>
+            <p className="text-sm font-semibold truncate" title={flight.origin_country}>
+              {flight.origin_country}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Altitude</p>
+            <p className="text-sm font-semibold">
+              {flight.baro_altitude ? `${Math.round(flight.baro_altitude)} m` : 'N/A'}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Velocity</p>
+            <p className="text-sm font-semibold">
+              {flight.velocity ? `${Math.round(flight.velocity * 3.6)} km/h` : 'N/A'}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Vertical Rate</p>
+            <p className={`text-sm font-semibold ${getVerticalRateColor(flight.vertical_rate)}`}>
+              {flight.vertical_rate ? `${flight.vertical_rate} m/s` : '0 m/s'}
+            </p>
+          </div>
+        </div>
+      </div>
+    ));
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -65,71 +143,7 @@ const LiveFlightDashboard: FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {isLoading ? (
-          Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="p-6 border border-gray-100 dark:border-gray-800 rounded-3xl bg-white dark:bg-gray-900/50 space-y-4">
-              <Skeleton className="h-6 w-1/2" />
-              <div className="grid grid-cols-2 gap-4">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-              </div>
-            </div>
-          ))
-        ) : flights.length > 0 ? (
-          flights.map((flight) => (
-            <div 
-              key={flight.icao24} 
-              className="p-6 border border-gray-100 dark:border-gray-800 rounded-3xl bg-white dark:bg-gray-900/50 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group"
-            >
-              <div className="flex justify-between items-start mb-6">
-                <div>
-                  <h3 className="text-2xl font-black text-gray-900 dark:text-white group-hover:text-primary transition-colors">
-                    {flight.callsign}
-                  </h3>
-                  <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-1">
-                    ICAO24: {flight.icao24}
-                  </p>
-                </div>
-                <div className="px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
-                  In Flight
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-y-4 gap-x-6">
-                <div>
-                  <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Origin</p>
-                  <p className="text-sm font-semibold truncate" title={flight.origin_country}>
-                    {flight.origin_country}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Altitude</p>
-                  <p className="text-sm font-semibold">
-                    {flight.baro_altitude ? `${Math.round(flight.baro_altitude)} m` : 'N/A'}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Velocity</p>
-                  <p className="text-sm font-semibold">
-                    {flight.velocity ? `${Math.round(flight.velocity * 3.6)} km/h` : 'N/A'}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-0.5">Vertical Rate</p>
-                  <p className={`text-sm font-semibold ${flight.vertical_rate > 0 ? 'text-green-500' : flight.vertical_rate < 0 ? 'text-orange-500' : ''}`}>
-                    {flight.vertical_rate ? `${flight.vertical_rate} m/s` : '0 m/s'}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))
-        ) : (
-          <div className="col-span-full py-20 text-center">
-            <p className="text-gray-500 dark:text-gray-400 text-lg">No flights found matching "{search}"</p>
-          </div>
-        )}
+        {renderContent()}
       </div>
     </div>
   );

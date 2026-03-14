@@ -37,53 +37,25 @@ import { customInstance } from '../../axios-instance';
 import type { ErrorType } from '../../axios-instance';
 
 
-type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
-
 
 
 /**
  * Returns a list of all current aircraft states (position, velocity, etc.).
  * @summary Get all aircraft states
  */
-export type getStatesAllResponse200 = {
-  data: OpenSkyResponse
-  status: 200
-}
-
-export type getStatesAllResponseSuccess = (getStatesAllResponse200) & {
-  headers: Headers;
-};
-;
-
-export type getStatesAllResponse = (getStatesAllResponseSuccess)
-
-export const getGetStatesAllUrl = (params?: GetStatesAllParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-    
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : value.toString())
+export const getStatesAll = (
+    params?: GetStatesAllParams,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<OpenSkyResponse>(
+      {url: `/states/all`, method: 'GET',
+        params, signal
+    },
+      );
     }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/states/all?${stringifiedParams}` : `/states/all`
-}
-
-export const getStatesAll = async (params?: GetStatesAllParams, options?: RequestInit): Promise<getStatesAllResponse> => {
   
-  return customInstance<getStatesAllResponse>(getGetStatesAllUrl(params),
-  {      
-    ...options,
-    method: 'GET'
-    
-    
-  }
-);}
-  
-
 
 
 
@@ -100,16 +72,16 @@ export const getGetStatesAllQueryKey = (params?: GetStatesAllParams,) => {
     }
 
     
-export const getGetStatesAllInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getStatesAll>>>, TError = ErrorType<unknown>>(params?: GetStatesAllParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+export const getGetStatesAllInfiniteQueryOptions = <TData = InfiniteData<Awaited<ReturnType<typeof getStatesAll>>>, TError = ErrorType<unknown>>(params?: GetStatesAllParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetStatesAllInfiniteQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatesAll>>> = ({ signal }) => getStatesAll(params, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatesAll>>> = ({ signal }) => getStatesAll(params, signal);
 
       
 
@@ -129,7 +101,7 @@ export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<
           TError,
           Awaited<ReturnType<typeof getStatesAll>>
         > , 'initialData'
-      >, request?: SecondParameter<typeof customInstance>}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getStatesAll>>>, TError = ErrorType<unknown>>(
@@ -139,11 +111,11 @@ export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<
           TError,
           Awaited<ReturnType<typeof getStatesAll>>
         > , 'initialData'
-      >, request?: SecondParameter<typeof customInstance>}
+      >, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getStatesAll>>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -151,7 +123,7 @@ export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<
  */
 
 export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<typeof getStatesAll>>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -165,16 +137,16 @@ export function useGetStatesAllInfinite<TData = InfiniteData<Awaited<ReturnType<
 
 
 
-export const getGetStatesAllQueryOptions = <TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(params?: GetStatesAllParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+export const getGetStatesAllQueryOptions = <TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(params?: GetStatesAllParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetStatesAllQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatesAll>>> = ({ signal }) => getStatesAll(params, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatesAll>>> = ({ signal }) => getStatesAll(params, signal);
 
       
 
@@ -194,7 +166,7 @@ export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>
           TError,
           Awaited<ReturnType<typeof getStatesAll>>
         > , 'initialData'
-      >, request?: SecondParameter<typeof customInstance>}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
@@ -204,11 +176,11 @@ export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>
           TError,
           Awaited<ReturnType<typeof getStatesAll>>
         > , 'initialData'
-      >, request?: SecondParameter<typeof customInstance>}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -216,7 +188,7 @@ export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>
  */
 
 export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -230,16 +202,16 @@ export function useGetStatesAll<TData = Awaited<ReturnType<typeof getStatesAll>>
 
 
 
-export const getGetStatesAllSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+export const getGetStatesAllSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetStatesAllQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatesAll>>> = ({ signal }) => getStatesAll(params, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatesAll>>> = ({ signal }) => getStatesAll(params, signal);
 
       
 
@@ -253,15 +225,15 @@ export type GetStatesAllSuspenseQueryError = ErrorType<unknown>
 
 
 export function useGetStatesAllSuspense<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
- params: undefined |  GetStatesAllParams, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params: undefined |  GetStatesAllParams, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetStatesAllSuspense<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetStatesAllSuspense<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -269,7 +241,7 @@ export function useGetStatesAllSuspense<TData = Awaited<ReturnType<typeof getSta
  */
 
 export function useGetStatesAllSuspense<TData = Awaited<ReturnType<typeof getStatesAll>>, TError = ErrorType<unknown>>(
- params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ params?: GetStatesAllParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof getStatesAll>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 

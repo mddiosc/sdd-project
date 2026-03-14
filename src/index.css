@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @theme {
   --color-primary: var(--primary);
@@ -21,5 +22,18 @@
 
   body {
     @apply bg-bg-main text-text-main transition-colors duration-200;
+  }
+
+  .leaflet-container {
+    @apply bg-bg-main font-sans;
+  }
+
+  .dark .leaflet-tile {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    @apply bg-white dark:bg-gray-900 text-text-main border border-gray-100 dark:border-gray-800 shadow-xl rounded-xl;
   }
 }

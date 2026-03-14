@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import ErrorBoundary from './components/ErrorBoundary';
 import NotFound from './pages/NotFound';
 import LiveFlightDashboard from './pages/LiveFlightDashboard';
+import FlightMap from './pages/FlightMap';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,12 +35,20 @@ function App() {
                       <p className="text-sm text-gray-500 mb-4">
                         Explore our new Live Flight Radar feature.
                       </p>
-                      <Link 
-                        to="/radar" 
-                        className="inline-block px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors"
-                      >
-                        Open Radar
-                      </Link>
+                      <div className="flex gap-2">
+                        <Link 
+                          to="/radar" 
+                          className="inline-block px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors"
+                        >
+                          Open List
+                        </Link>
+                        <Link 
+                          to="/map" 
+                          className="inline-block px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                        >
+                          Open Map
+                        </Link>
+                      </div>
                     </div>
                     <div className="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-sm">
                       <h3 className="text-xl font-semibold mb-2">Stack</h3>
@@ -55,6 +64,7 @@ function App() {
                 </div>
               } />
               <Route path="/radar" element={<LiveFlightDashboard />} />
+              <Route path="/map" element={<FlightMap />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
